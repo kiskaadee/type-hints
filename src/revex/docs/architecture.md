@@ -177,3 +177,26 @@ The project should:
   - Ensures full compliance with ADR 12 (Separation of CLI Presentation from Core Domain Logic).
   - Simplifies unit testing of the synchronization service by letting assertions check the returned object rather than mocking stdout.
   - Provides flexibility to support quiet flags, JSON formatting, or alternate presentation layers (e.g., a GUI or web frontend).
+
+---
+
+## ADR 15: Web-First Pivot and Deprecation of CLI Learner Workflow
+* **Status:** Accepted
+* **Context:**
+  The original revex learner workflow relied on terminal commands (`revex init`, `revex sync`), local workspace directories (`workspace/`), external text editors, and terminal markdown preview tools (`glow`). In practice, this imposed significant friction on learners (directory navigation, editor configurations, external markdown viewers, and manual sync commands) while complicating validation feedback and hint presentation across multiple terminal windows.
+
+  A browser-based Web Playground prototype demonstrated superior ergonomics: a zero-setup interactive environment featuring split-pane exercise guidance, chromeless Monaco code editing with type-hint macro shortcuts, and instantaneous feedback across AST structural and Pyright static checks.
+* **Decision:**
+  1. **Web as Primary Learner Interface:** Establish the Web Playground (Vite SPA + Monaco + FastAPI backend serving the application and validation API) as the official primary learner workflow and interface for `revex`.
+  2. **Deprecation of CLI Learner Workflow:** Formally deprecate and freeze the CLI learner workflow (`revex init`, `revex sync`, and `workspace/` management). No new learner-facing features or workflows will be added to the CLI workspace system.
+  3. **Retained Role of the CLI:** Retain the CLI solely for local development and regression test verification (e.g., developer smoke tests, automated test runners, and validation diagnostics). The CLI does not provide curriculum authoring tooling.
+  4. **UI-Independent Core Domain:** The core validation and curriculum domain (`src/revex/core/`, including manifest loading, exercise data models, AST validators, and Pyright static checks) remains strictly independent of presentation layers, upholding ADR 12. Both the developer CLI runner and the FastAPI web service interact with the same underlying domain services.
+  5. **Local-First, Single-User Boundary:** Constrain application scope strictly to a local-first, single-user model. User progress and preferences are persisted locally in `.user_data/progress.json` and cached in the browser via `localStorage`.
+  6. **Deferral of Multi-Tenant Cloud and OIDC Infrastructure:** Explicitly defer and reject multi-tenant cloud hosting, OIDC identity provider flows (such as Authelia/Authentik/GitHub SSO), and remote database infrastructure (e.g., multi-tenant SQLite WAL or cloud DBs) described in early web RFC concepts. The server runs locally on the learner's machine (e.g., `revex serve`).
+* **Consequences:**
+  - Dramatically lowers the onboarding barrier for learners, requiring only a web browser without manual workspace folder management.
+  - Eliminates maintenance overhead for complex filesystem synchronization, workspace directory conflict handling, and terminal markdown viewer integrations.
+  - Preserves offline capability, speed, and privacy in alignment with the project's core design philosophy.
+  - Validates and preserves the clean separation of concerns established in ADR 12 by decoupling core verification logic from presentation.
+  - Retains a lightweight CLI for developer convenience and CI regression testing without expanding into redundant authoring or learner tooling.
+
