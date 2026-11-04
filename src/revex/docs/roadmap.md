@@ -12,12 +12,12 @@ Establish the core architecture.
 
 Tasks:
 
-- [x] init command
+- [x] init command (CLI learner workflow deprecated/frozen per ADR 15)
 - [x] manifest loading
 - [x] content loader
 - [x] progress tracking
 - [x] configuration management
-- [x] synchronization logic
+- [x] synchronization logic (CLI workspace management deprecated/frozen per ADR 15)
 - [x] validator runner
 
 ---
@@ -26,7 +26,7 @@ Tasks:
 
 Goal:
 
-Complete the learner workflow.
+Complete the learner workflow (Note: CLI learner execution is deprecated/frozen per ADR 15 in favor of the Web Playground; CLI is retained solely for local development and regression testing).
 
 Tasks:
 
@@ -35,6 +35,23 @@ Tasks:
 - [x] progress persistence
 - [ ] status reporting (Milestone 5)
 - [x] exercise completion tracking
+
+---
+
+# Core Product — Web Playground (ADR 15)
+
+Goal:
+
+Deliver the browser-first learner interface and interactive validation loop as the primary product experience.
+
+Tasks:
+
+- [x] zero-setup interactive web client prototype
+- [x] chromeless Monaco editor with type-hint macro bar
+- [x] FastAPI validation API (`/api/v1/check`) and catalog service
+- [ ] SPA packaging and embedded local serving (`revex serve`)
+- [ ] two-way progress synchronization between web client and `.user_data/progress.json`
+- [ ] structured error diagnostic contracts (AST vs Pyright discrimination)
 
 ---
 
@@ -108,21 +125,20 @@ These are exploratory and not currently planned.
 - Remote content distribution
 - Community exercise packs
 - Achievement system
-- Web interface
 - LSP integration
 - Editor extensions
 
 
 ---
 
-# Non-Goals
+# Non-Goals (Permanent Invariants)
 
-At least for now:
+The project is strictly local-first and single-user (ADR 15). These are permanent architectural invariants, not temporary limitations:
 
-- cloud accounts
-- online synchronization
-- user tracking
+- cloud accounts & remote authentication (e.g., OIDC/SSO)
+- online synchronization / remote telemetry
+- user tracking or multi-tenant database infrastructure
 - mandatory internet access
-- complex server infrastructure
+- complex server hosting infrastructure
 
-The project should remain usable entirely offline.
+The project must always remain fully operational offline with complete local user data ownership.

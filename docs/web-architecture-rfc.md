@@ -1,5 +1,9 @@
 # RFC: Revex Web Playground Architecture
 
+> [!NOTE] Status: Partially Adopted / Superseded in Part (ADR 15)
+> - **Adopted:** Client visual design tokens, DEC VT220 workstation aesthetic, chromeless Monaco editor, embedded terminal panel, mobile type-hint macro bar, and the 5-state resilient UX loop.
+> - **Superseded by ADR 15:** Multi-tenant OIDC authentication (Authelia/Authentik/GitHub SSO) and SQLite WAL database persistence are superseded and deferred by ADR 15 in favor of a strictly local-first, single-user model backed by `.user_data/progress.json` and browser `localStorage`.
+
 ## 1. Overview & Vision
 
 Transform **revex** from a local-only CLI into an interactive, zero-setup web platform while preserving the developer-first terminal aesthetic and the strict AST + Pyright validation engine.
